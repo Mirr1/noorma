@@ -1,0 +1,17 @@
+{
+    "name": "NoorMaa – Pregnancy Tracker",
+    "short_name": "NoorMaa",
+    "description": "A blessed pregnancy companion for Muslim women",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#f0f7f4",
+    "theme_color": "#0d7a5f",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ]
+}

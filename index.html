@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description"
+        content="NoorMaa – A beautiful pregnancy tracker for Muslim women. Track water intake, baby kicks, meals, doctor visits, medicines, and get Islamic pregnancy tips.">
+    <meta name="theme-color" content="#0d7a5f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>NoorMaa – Pregnancy Tracker</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Splash / Onboarding -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-icon">🌙</div>
+            <h1 class="splash-title">NoorMaa</h1>
+            <p class="splash-subtitle">نورِ مادر</p>
+            <p class="splash-desc">Your blessed pregnancy companion</p>
+            <div class="splash-loader">
+                <div class="splash-loader-bar"></div>
+            </div>
+            <p class="splash-credit">Created by Adil</p>
+        </div>
+        <div class="splash-pattern"></div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="app hidden">
+
+        <!-- Header -->
+        <header class="app-header" id="app-header">
+            <div class="header-left">
+                <h1 class="header-title">🌙 NoorMaa</h1>
+            </div>
+            <div class="header-right">
+                <button class="header-btn" id="btn-settings" aria-label="Settings">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Page Container -->
+        <main class="page-container" id="page-container">
+
+            <!-- ============ DASHBOARD ============ -->
+            <section class="page active" id="page-dashboard">
+                <div class="page-inner">
+                    <!-- Greeting -->
+                    <div class="greeting-card">
+                        <div class="greeting-text">
+                            <p class="greeting-salam">Assalamu Alaikum ✨</p>
+                            <h2 class="greeting-name" id="greeting-name">Beautiful Mama</h2>
+                            <p class="greeting-dua" id="greeting-dua">"رَبِّ هَبْ لِي مِنَ الصَّالِحِينَ"</p>
+                            <p class="greeting-dua-trans">"My Lord, grant me righteous offspring"</p>
+                        </div>
+                        <div class="greeting-week">
+                            <div class="week-circle" id="week-circle">
+                                <span class="week-number" id="week-number">--</span>
+                                <span class="week-label">weeks</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="quick-stats">
+                        <div class="stat-card stat-water" onclick="navigateTo('water')">
+                            <div class="stat-icon">💧</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="dash-water">0/8</span>
+                                <span class="stat-label">Glasses</span>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-kicks" onclick="navigateTo('kicks')">
+                            <div class="stat-icon">👶</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="dash-kicks">0</span>
+                                <span class="stat-label">Kicks Today</span>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-meals" onclick="navigateTo('meals')">
+                            <div class="stat-icon">🍽️</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="dash-meals">0/4</span>
+                                <span class="stat-label">Meals</span>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-meds" onclick="navigateTo('medicine')">
+                            <div class="stat-icon">💊</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="dash-meds">0</span>
+                                <span class="stat-label">Medicines</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Today's Tip -->
+                    <div class="tip-of-day" id="tip-of-day" onclick="navigateTo('tips')">
+                        <div class="tip-header">
+                            <span class="tip-badge">🌟 Tip of the Day</span>
+                        </div>
+                        <p class="tip-text" id="dash-tip-text">Loading tip...</p>
+                    </div>
+
+                    <!-- Upcoming -->
+                    <div class="upcoming-section">
+                        <h3 class="section-title">📅 Upcoming</h3>
+                        <div id="dash-upcoming" class="upcoming-list">
+                            <p class="empty-state">No upcoming appointments</p>
+                        </div>
+                    </div>
+
+                    <!-- Footer Credit -->
+                    <div class="app-credit">
+                        <p>Created with 💚 by <strong>Adil</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ WATER INTAKE ============ -->
+            <section class="page" id="page-water">
+                <div class="page-inner">
+                    <div class="page-head">
+                        <h2 class="page-title">💧 Water Intake</h2>
+                        <p class="page-desc">Stay hydrated for you & your baby</p>
+                    </div>
+
+                    <div class="water-ring-container">
+                        <svg class="water-ring" viewBox="0 0 200 200">
+                            <circle class="water-ring-bg" cx="100" cy="100" r="85" />
+                            <circle class="water-ring-fill" cx="100" cy="100" r="85" id="water-ring-fill" />
+                        </svg>
+                        <div class="water-ring-center">
+                            <span class="water-count" id="water-count">0</span>
+                            <span class="water-goal">/ 8 glasses</span>
+                        </div>
+                    </div>
+
+                    <div class="water-actions">
+                        <button class="water-add-btn" id="btn-add-water" onclick="addWater()">
+                            <span class="water-btn-icon">💧</span>
+                            <span>Add Glass</span>
+                        </button>
+                        <button class="water-remove-btn" id="btn-remove-water" onclick="removeWater()">
+                            <span>−</span>
+                        </button>
+                    </div>
+
+                    <div class="water-notify-card">
+                        <div class="notify-info">
+                            <span class="notify-icon">🔔</span>
+                            <span>Reminder every 1.5 hours</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="water-notify-toggle" onchange="toggleWaterNotify()">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="water-history">
+                        <h3 class="section-title">📊 This Week</h3>
+                        <div class="water-chart" id="water-chart"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ KICK COUNTER ============ -->
+            <section class="page" id="page-kicks">
+                <div class="page-inner">
+                    <div class="page-head">
+                        <h2 class="page-title">👶 Baby Kick Counter</h2>
+                        <p class="page-desc">Feel your baby's movements</p>
+                    </div>
+
+                    <div class="kick-display">
+                        <div class="kick-count-big" id="kick-count-big">0</div>
+                        <p class="kick-label">kicks this session</p>
+                        <div class="kick-timer" id="kick-timer">00:00:00</div>
+                    </div>
+
+                    <div class="kick-actions">
+                        <button class="kick-tap-btn" id="btn-kick" onclick="recordKick()">
+                            <span class="kick-tap-icon">👣</span>
+                            <span>TAP</span>
+                        </button>
+                    </div>
+
+                    <div class="kick-session-controls">
+                        <button class="session-btn start" id="btn-start-session" onclick="startKickSession()">▶ Start
+                            Session</button>
+                        <button class="session-btn stop hidden" id="btn-stop-session" onclick="stopKickSession()">⏹ End
+                            Session</button>
+                    </div>
+
+                    <div class="kick-history">
+                        <h3 class="section-title">📋 Recent Sessions</h3>
+                        <div id="kick-history-list" class="history-list">
+                            <p class="empty-state">No sessions recorded yet</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ MEALS TRACKER ============ -->
+            <section class="page" id="page-meals">
+                <div class="page-inner">
+                    <div class="page-head">
+                        <h2 class="page-title">🍽️ Meals Tracker</h2>
+                        <p class="page-desc">Nourish yourself with halal & healthy meals</p>
+                    </div>
+
+                    <div class="meal-categories">
+                        <div class="meal-cat" id="meal-suhoor" onclick="openMealModal('suhoor')">
+                            <div class="meal-cat-icon">🌅</div>
+                            <span class="meal-cat-name">Suhoor / Breakfast</span>
+                            <span class="meal-cat-status" id="meal-suhoor-status">Not logged</span>
+                        </div>
+                        <div class="meal-cat" id="meal-lunch" onclick="openMealModal('lunch')">
+                            <div class="meal-cat-icon">☀️</div>
+                            <span class="meal-cat-name">Lunch</span>
+                            <span class="meal-cat-status" id="meal-lunch-status">Not logged</span>
+                        </div>
+                        <div class="meal-cat" id="meal-snacks" onclick="openMealModal('snacks')">
+                            <div class="meal-cat-icon">🫐</div>
+                            <span class="meal-cat-name">Snacks</span>
+                            <span class="meal-cat-status" id="meal-snacks-status">Not logged</span>
+                        </div>
+                        <div class="meal-cat" id="meal-dinner" onclick="openMealModal('dinner')">
+                            <div class="meal-cat-icon">🌙</div>
+                            <span class="meal-cat-name">Dinner / Iftar</span>
+                            <span class="meal-cat-status" id="meal-dinner-status">Not logged</span>
+                        </div>
+                    </div>
+
+                    <div class="halal-suggestions">
+                        <h3 class="section-title">🥗 Halal Healthy Suggestions</h3>
+                        <div class="suggestion-cards" id="meal-suggestions"></div>
+                    </div>
+
+                    <div class="meal-log-section">
+                        <h3 class="section-title">📋 Today's Log</h3>
+                        <div id="meal-log-list" class="history-list">
+                            <p class="empty-state">No meals logged today</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ DOCTOR VISITS ============ -->
+            <section class="page" id="page-doctor">
+                <div class="page-inner">
+                    <div class="page-head">
+                        <h2 class="page-title">🩺 Doctor Visits</h2>
+                        <p class="page-desc">Keep track of your appointments</p>
+                    </div>
+
+                    <button class="fab-add" id="btn-add-visit" onclick="openVisitModal()">+ Add Visit</button>
+
+                    <div class="visits-section">
+                        <h3 class="section-title">📅 Upcoming Visits</h3>
+                        <div id="upcoming-visits" class="visits-list">
+                            <p class="empty-state">No upcoming visits</p>
+                        </div>
+                    </div>
+
+                    <div class="visits-section">
+                        <h3 class="section-title">✅ Past Visits</h3>
+                        <div id="past-visits" class="visits-list">
+                            <p class="empty-state">No past visits recorded</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ MEDICINE RECORDS ============ -->
+            <section class="page" id="page-medicine">
+                <div class="page-inner">
+                    <div class="page-head">
+                        <h2 class="page-title">💊 Medicine Records</h2>
+                        <p class="page-desc">Track your prescribed medicines</p>
+                    </div>
+
+                    <button class="fab-add" id="btn-add-medicine" onclick="openMedicineModal()">+ Add Medicine</button>
+
+                    <div class="medicine-today">
+                        <h3 class="section-title">📋 Today's Medicines</h3>
+                        <div id="medicine-today-list" class="medicine-list">
+                            <p class="empty-state">No medicines added yet</p>
+                        </div>
+                    </div>
+
+                    <div class="medicine-all">
+                        <h3 class="section-title">💊 All Medicines</h3>
+                        <div id="medicine-all-list" class="medicine-list">
+                            <p class="empty-state">No medicines recorded</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ TIPS ============ -->
+            <section class="page" id="page-tips">
+                <div class="page-inner">
+                    <div class="page-head">
+                        <h2 class="page-title">🌟 Tips & Duas</h2>
+                        <p class="page-desc">Islamic guidance & health tips for pregnancy</p>
+                    </div>
+
+                    <div class="tips-tabs">
+                        <button class="tips-tab active" data-tab="islamic" onclick="switchTipTab('islamic')">🕌
+                            Islamic</button>
+                        <button class="tips-tab" data-tab="health" onclick="switchTipTab('health')">💚 Health</button>
+                        <button class="tips-tab" data-tab="nutrition" onclick="switchTipTab('nutrition')">🥗
+                            Nutrition</button>
+                        <button class="tips-tab" data-tab="trimester" onclick="switchTipTab('trimester')">📅
+                            Trimester</button>
+                    </div>
+
+                    <div class="tips-content" id="tips-content"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav" id="bottom-nav">
+            <button class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" data-page="water" onclick="navigateTo('water')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z" />
+                </svg>
+                <span>Water</span>
+            </button>
+            <button class="nav-item" data-page="kicks" onclick="navigateTo('kicks')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+                    <line x1="9" y1="9" x2="9.01" y2="9" />
+                    <line x1="15" y1="9" x2="15.01" y2="9" />
+                </svg>
+                <span>Kicks</span>
+            </button>
+            <button class="nav-item" data-page="meals" onclick="navigateTo('meals')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8h1a4 4 0 010 8h-1" />
+                    <path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z" />
+                    <line x1="6" y1="1" x2="6" y2="4" />
+                    <line x1="10" y1="1" x2="10" y2="4" />
+                    <line x1="14" y1="1" x2="14" y2="4" />
+                </svg>
+                <span>Meals</span>
+            </button>
+            <button class="nav-item" data-page="more" onclick="toggleMoreMenu()">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="1" />
+                    <circle cx="19" cy="12" r="1" />
+                    <circle cx="5" cy="12" r="1" />
+                </svg>
+                <span>More</span>
+            </button>
+        </nav>
+
+        <!-- More Menu Overlay -->
+        <div class="more-menu-overlay hidden" id="more-menu-overlay" onclick="toggleMoreMenu()">
+            <div class="more-menu" onclick="event.stopPropagation()">
+                <button class="more-menu-item" onclick="navigateTo('doctor'); toggleMoreMenu();">
+                    <span>🩺</span> Doctor Visits
+                </button>
+                <button class="more-menu-item" onclick="navigateTo('medicine'); toggleMoreMenu();">
+                    <span>💊</span> Medicine Records
+                </button>
+                <button class="more-menu-item" onclick="navigateTo('tips'); toggleMoreMenu();">
+                    <span>🌟</span> Tips & Duas
+                </button>
+            </div>
+        </div>
+
+        <!-- ============ MODALS ============ -->
+
+        <!-- Meal Modal -->
+        <div class="modal-overlay hidden" id="meal-modal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 id="meal-modal-title">Log Meal</h3>
+                    <button class="modal-close" onclick="closeMealModal()">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>What did you eat?</label>
+                        <textarea id="meal-input" placeholder="e.g., Brown rice, grilled chicken, lentil soup..."
+                            rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Notes (optional)</label>
+                        <input type="text" id="meal-notes" placeholder="e.g., Felt good, had some nausea...">
+                    </div>
+                    <button class="btn-primary" onclick="saveMeal()">Save Meal</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Doctor Visit Modal -->
+        <div class="modal-overlay hidden" id="visit-modal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Add Doctor Visit</h3>
+                    <button class="modal-close" onclick="closeVisitModal()">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Doctor Name</label>
+                        <input type="text" id="visit-doctor" placeholder="e.g., Dr. Fatima Khan">
+                    </div>
+                    <div class="form-group">
+                        <label>Date & Time</label>
+                        <input type="datetime-local" id="visit-datetime">
+                    </div>
+                    <div class="form-group">
+                        <label>Purpose</label>
+                        <input type="text" id="visit-purpose" placeholder="e.g., Routine checkup, Ultrasound...">
+                    </div>
+                    <div class="form-group">
+                        <label>Notes (optional)</label>
+                        <textarea id="visit-notes" placeholder="Any additional notes..." rows="2"></textarea>
+                    </div>
+                    <button class="btn-primary" onclick="saveVisit()">Save Visit</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Medicine Modal -->
+        <div class="modal-overlay hidden" id="medicine-modal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Add Medicine</h3>
+                    <button class="modal-close" onclick="closeMedicineModal()">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Medicine Name</label>
+                        <input type="text" id="med-name" placeholder="e.g., Folic Acid">
+                    </div>
+                    <div class="form-group">
+                        <label>Dosage</label>
+                        <input type="text" id="med-dosage" placeholder="e.g., 5mg, 1 tablet">
+                    </div>
+                    <div class="form-group">
+                        <label>Frequency</label>
+                        <select id="med-frequency">
+                            <option value="once">Once daily</option>
+                            <option value="twice">Twice daily</option>
+                            <option value="thrice">Three times daily</option>
+                            <option value="asneeded">As needed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Time</label>
+                        <input type="time" id="med-time">
+                    </div>
+                    <button class="btn-primary" onclick="saveMedicine()">Save Medicine</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div class="modal-overlay hidden" id="settings-modal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>⚙️ Settings</h3>
+                    <button class="modal-close" onclick="closeSettingsModal()">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" id="setting-name" placeholder="e.g., Ayesha">
+                    </div>
+                    <div class="form-group">
+                        <label>Due Date</label>
+                        <input type="date" id="setting-duedate">
+                    </div>
+                    <div class="form-group">
+                        <label>Daily Water Goal (glasses)</label>
+                        <input type="number" id="setting-watergoal" min="1" max="20" value="8">
+                    </div>
+                    <button class="btn-primary" onclick="saveSettings()">Save Settings</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
